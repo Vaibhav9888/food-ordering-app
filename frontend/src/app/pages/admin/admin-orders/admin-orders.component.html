@@ -1,0 +1,50 @@
+<div class="admin-orders-page">
+  <div class="page-header">
+    <h1>Orders</h1>
+    <select class="status-filter" aria-label="Filter by status" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+      <option value="all">All statuses</option>
+      @for (s of statuses; track s) {
+        <option [value]="s">{{ statusLabel(s) }}</option>
+      }
+    </select>
+  </div>
+
+  @if (loading()) {
+    <p class="empty-text">Loading orders…</p>
+  } @else if (orders().length === 0) {
+    <p class="empty-text">No orders yet.</p>
+  } @else {
+    <div class="orders-table">
+      <div class="orders-table-header">
+        <span>Order</span>
+        <span>Customer</span>
+        <span>Items</span>
+        <span>Total</span>
+        <span>Placed</span>
+        <span>Status</span>
+      </div>
+      @for (order of orders(); track order.id) {
+        <div class="orders-table-row">
+          <span class="order-id">{{ order.id }}</span>
+          <span>{{ order.customerEmail }}</span>
+          <span class="items-cell">{{ order.items.length }} item(s)</span>
+          <span>${{ order.total | number: '1.2-2' }}</span>
+          <span class="placed-cell">{{ order.placedAt | date: 'short' }}</span>
+          <span>
+            <select
+              class="status-select"
+              aria-label="Update order status"
+              title="Update order status"
+              [ngModel]="order.status"
+              (ngModelChange)="setStatus(order.id, $event)"
+            >
+              @for (s of statuses; track s) {
+                <option [value]="s">{{ statusLabel(s) }}</option>
+              }
+            </select>
+          </span>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,41 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Log in</h1>
+    <p class="auth-subtitle">Welcome back to TableHop</p>
+
+    <label class="field-label" for="email">Email</label>
+    <input
+      id="email"
+      class="auth-input"
+      type="email"
+      placeholder="you@example.com"
+      [ngModel]="email()"
+      (ngModelChange)="email.set($event)"
+      (keyup.enter)="submit()"
+    />
+
+    <label class="field-label" for="password">Password</label>
+    <input
+      id="password"
+      class="auth-input"
+      type="password"
+      placeholder="••••••••"
+      [ngModel]="password()"
+      (ngModelChange)="password.set($event)"
+      (keyup.enter)="submit()"
+    />
+
+    @if (errorMessage()) {
+      <p class="error-text">{{ errorMessage() }}</p>
+    }
+
+    <button type="button" class="auth-submit-btn" [disabled]="submitting()" (click)="submit()">
+      {{ submitting() ? 'Logging in…' : 'Log in' }}
+    </button>
+
+    <p class="auth-footer">
+      Don't have an account? <a routerLink="/register">Sign up</a>
+    </p>
+    <p class="auth-hint">Admin demo login: admin&#64;tablehop.com / admin123</p>
+  </div>
+</div>

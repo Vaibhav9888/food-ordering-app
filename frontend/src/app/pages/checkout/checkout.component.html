@@ -1,0 +1,99 @@
+<div class="checkout-page">
+  <h1>Checkout</h1>
+
+  @if (cartService.items().length === 0) {
+    <div class="empty-state">
+      <p>Your cart is empty — nothing to check out.</p>
+      <a routerLink="/">Browse restaurants</a>
+    </div>
+  } @else {
+    <div class="checkout-grid">
+      <div class="checkout-form">
+        <label class="field-label" for="address">Delivery address</label>
+        <textarea
+          id="address"
+          class="address-input"
+          rows="3"
+          placeholder="Street, city, ZIP code..."
+          [ngModel]="address()"
+          (ngModelChange)="address.set($event)"
+        ></textarea>
+        @if (submitted() && !address().trim()) {
+          <p class="error-text">Please enter a delivery address.</p>
+        }
+
+        <fieldset class="payment-fieldset">
+          <legend class="field-label">Payment method</legend>
+          <label class="radio-option">
+            <input type="radio" name="payment" value="card" [checked]="paymentMethod() === 'card'" (change)="paymentMethod.set('card')" />
+            Credit / Debit card
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="payment" value="cash" [checked]="paymentMethod() === 'cash'" (change)="paymentMethod.set('cash')" />
+            Cash on delivery
+          </label>
+        </fieldset>
+
+        <div class="coupon-box">
+          <label class="field-label" for="coupon">Have a coupon code?</label>
+          @if (appliedCoupon(); as applied) {
+            <div class="coupon-applied">
+              <span>🎟️ <strong>{{ applied.code }}</strong> applied — you saved ${{ applied.discountAmount | number: '1.2-2' }}</span>
+              <button type="button" class="coupon-remove-btn" (click)="removeCoupon()">Remove</button>
+            </div>
+          } @else {
+            <div class="coupon-input-row">
+              <input
+                id="coupon"
+                class="coupon-input"
+                type="text"
+                placeholder="e.g. WELCOME10"
+                [ngModel]="couponInput()"
+                (ngModelChange)="couponInput.set($event)"
+              />
+              <button type="button" class="coupon-apply-btn" [disabled]="checkingCoupon()" (click)="applyCoupon()">
+                {{ checkingCoupon() ? 'Checking…' : 'Apply' }}
+              </button>
+            </div>
+          }
+          @if (couponMessage() && !appliedCoupon()) {
+            <p class="coupon-message" [class.error-text]="couponMessageIsError()">{{ couponMessage() }}</p>
+          }
+        </div>
+      </div>
+
+      <div class="order-summary">
+        <h2>Order summary</h2>
+        <div class="summary-items">
+          @for (line of cartService.items(); track line.menuItem.id) {
+            <div class="summary-item">
+              <span>{{ line.quantity }} × {{ line.menuItem.name }}</span>
+              <span>${{ line.menuItem.price * line.quantity | number: '1.2-2' }}</span>
+            </div>
+          }
+        </div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>${{ cartService.subtotal() | number: '1.2-2' }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery fee</span>
+          <span>$3.99</span>
+        </div>
+        @if (discount() > 0) {
+          <div class="summary-row discount-row">
+            <span>Discount ({{ appliedCoupon()?.code }})</span>
+            <span>−${{ discount() | number: '1.2-2' }}</span>
+          </div>
+        }
+        <div class="summary-row total">
+          <span>Total</span>
+          <span>${{ total() | number: '1.2-2' }}</span>
+        </div>
+        <button type="button" class="place-order-btn" [disabled]="placingOrder()" (click)="placeOrder()">
+          {{ placingOrder() ? 'Placing order…' : 'Place order' }}
+        </button>
+      </div>
+    </div>
+  }
+</div>

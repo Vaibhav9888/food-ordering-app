@@ -1,0 +1,114 @@
+.my-orders-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.my-orders-page h1 {
+  margin: 0 0 20px;
+  color: #1f2937;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: #6b7280;
+}
+
+.empty-state a {
+  color: #d3222a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fff;
+}
+
+.order-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.order-id {
+  display: block;
+  font-weight: 700;
+  color: #d3222a;
+  font-size: 0.9rem;
+}
+
+.order-date {
+  display: block;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-placed,
+.status-confirmed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-preparing,
+.status-out_for_delivery {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-delivered {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f3f4f6;
+  margin-bottom: 10px;
+}
+
+.order-item-line {
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.order-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.order-total {
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 0.95rem;
+}

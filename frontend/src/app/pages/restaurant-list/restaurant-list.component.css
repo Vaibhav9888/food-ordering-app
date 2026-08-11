@@ -1,0 +1,133 @@
+.hero {
+  padding: 40px 24px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+}
+
+.hero h1 {
+  margin: 0 0 20px;
+  font-size: 1.8rem;
+  color: #1f2937;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 520px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #d3222a;
+  box-shadow: 0 0 0 3px rgba(211, 34, 42, 0.12);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 24px;
+  align-items: center;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.clear-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #e5e7eb;
+}
+
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 8px 24px 40px;
+}
+
+.restaurant-card {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eee;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.restaurant-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.card-image {
+  height: 150px;
+  background-size: cover;
+  background-position: center;
+  background-color: #f3f4f6;
+}
+
+.card-body {
+  padding: 14px 16px;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.card-title-row h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #1f2937;
+}
+
+.price-tag {
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.cuisine-line {
+  margin: 4px 0 10px;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.delivery-time {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #6b7280;
+  padding: 40px 0;
+}

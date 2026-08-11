@@ -1,0 +1,28 @@
+<header class="app-header">
+  <a class="brand" routerLink="/">
+    <span class="brand-icon">🍽️</span>
+    <span class="brand-name">TableHop</span>
+  </a>
+
+  <div class="header-actions">
+    @if (currentUser(); as user) {
+      @if (user.role === 'admin') {
+        <a class="nav-link" routerLink="/admin">Admin dashboard</a>
+      } @else {
+        <a class="nav-link" routerLink="/my-orders">My orders</a>
+      }
+      <span class="user-name">Hi, {{ user.name }}</span>
+      <button type="button" class="logout-btn" (click)="logout()">Log out</button>
+    } @else {
+      <a class="nav-link" routerLink="/login">Log in</a>
+    }
+
+    <a class="cart-link" routerLink="/cart">
+      <span class="cart-icon">🛒</span>
+      <span>Cart</span>
+      @if (itemCount() > 0) {
+        <span class="cart-badge">{{ itemCount() }}</span>
+      }
+    </a>
+  </div>
+</header>

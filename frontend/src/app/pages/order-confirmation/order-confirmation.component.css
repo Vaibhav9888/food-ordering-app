@@ -1,0 +1,97 @@
+.confirmation-page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 2.4rem;
+}
+
+.confirmation-page h1 {
+  margin: 8px 0 4px;
+  color: #1f2937;
+}
+
+.order-id {
+  font-weight: 600;
+  color: #d3222a;
+  margin: 0;
+}
+
+.placed-at {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  margin: 4px 0 24px;
+}
+
+.order-card {
+  text-align: left;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 18px;
+  background: #f9fafb;
+}
+
+.order-card h2 {
+  font-size: 0.95rem;
+  color: #1f2937;
+  margin: 14px 0 8px;
+}
+
+.order-card h2:first-child {
+  margin-top: 0;
+}
+
+.address {
+  color: #4b5563;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 8px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.summary-row.total {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1f2937;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 6px;
+  padding-top: 10px;
+}
+
+.discount-row {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.browse-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #d3222a;
+  font-weight: 600;
+  text-decoration: none;
+}

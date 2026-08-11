@@ -1,0 +1,49 @@
+@if (order(); as o) {
+  <div class="confirmation-page">
+    <div class="success-icon">✅</div>
+    <h1>Order placed!</h1>
+    <p class="order-id">Order #{{ o.id }}</p>
+    <p class="placed-at">Placed on {{ o.placedAt | date: 'medium' }}</p>
+
+    <div class="order-card">
+      <h2>Delivering to</h2>
+      <p class="address">{{ o.deliveryAddress }}</p>
+
+      <h2>Items</h2>
+      <div class="summary-items">
+        @for (line of o.items; track line.menuItemId) {
+          <div class="summary-item">
+            <span>{{ line.quantity }} × {{ line.name }}</span>
+            <span>${{ line.unitPrice * line.quantity | number: '1.2-2' }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>${{ o.subtotal | number: '1.2-2' }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery fee</span>
+        <span>${{ o.deliveryFee | number: '1.2-2' }}</span>
+      </div>
+      @if (o.discount > 0) {
+        <div class="summary-row discount-row">
+          <span>Discount ({{ o.couponCode }})</span>
+          <span>−${{ o.discount | number: '1.2-2' }}</span>
+        </div>
+      }
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>${{ o.total | number: '1.2-2' }}</span>
+      </div>
+    </div>
+
+    <a class="browse-link" routerLink="/">Order from another restaurant</a>
+  </div>
+} @else {
+  <div class="confirmation-page">
+    <p>No recent order found.</p>
+    <a class="browse-link" routerLink="/">Browse restaurants</a>
+  </div>
+}

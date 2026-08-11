@@ -1,0 +1,35 @@
+<div class="my-orders-page">
+  <h1>My orders</h1>
+
+  @if (loading()) {
+    <p class="empty-state">Loading your orders…</p>
+  } @else if (orders().length === 0) {
+    <div class="empty-state">
+      <p>You haven't placed any orders yet.</p>
+      <a routerLink="/">Browse restaurants</a>
+    </div>
+  } @else {
+    <div class="order-list">
+      @for (order of orders(); track order.id) {
+        <div class="order-card">
+          <div class="order-card-header">
+            <div>
+              <span class="order-id">{{ order.id }}</span>
+              <span class="order-date">{{ order.placedAt | date: 'medium' }}</span>
+            </div>
+            <span class="status-badge status-{{ order.status }}">{{ statusLabel(order.status) }}</span>
+          </div>
+          <div class="order-items">
+            @for (line of order.items; track line.menuItemId) {
+              <span class="order-item-line">{{ line.quantity }} × {{ line.name }}</span>
+            }
+          </div>
+          <div class="order-card-footer">
+            <span>{{ order.deliveryAddress }}</span>
+            <span class="order-total">${{ order.total | number: '1.2-2' }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

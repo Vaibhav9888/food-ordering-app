@@ -1,0 +1,61 @@
+<section class="hero">
+  <h1>Order food from restaurants you'll love</h1>
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Search restaurants, cuisines, or dishes..."
+    [ngModel]="searchTerm()"
+    (ngModelChange)="searchTerm.set($event)"
+  />
+</section>
+
+<section class="filters">
+  <select class="filter-select" aria-label="Filter by cuisine" [ngModel]="selectedCuisine()" (ngModelChange)="selectedCuisine.set($event)">
+    <option value="">All cuisines</option>
+    @for (c of cuisines(); track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+
+  <select class="filter-select" aria-label="Filter by price" [ngModel]="maxPrice()" (ngModelChange)="setMaxPrice($event)">
+    <option [ngValue]="0">Any price</option>
+    <option [ngValue]="1">$</option>
+    <option [ngValue]="2">$$</option>
+    <option [ngValue]="3">$$$</option>
+  </select>
+
+  <select class="filter-select" aria-label="Filter by rating" [ngModel]="minRating()" (ngModelChange)="minRating.set(+$event)">
+    <option [ngValue]="0">Any rating</option>
+    <option [ngValue]="4">4.0+</option>
+    <option [ngValue]="4.5">4.5+</option>
+  </select>
+
+  @if (searchTerm() || selectedCuisine() || maxPrice() || minRating()) {
+    <button class="clear-btn" type="button" (click)="clearFilters()">Clear filters</button>
+  }
+</section>
+
+<section class="restaurant-grid">
+  @if (loading()) {
+    <p class="no-results">Loading restaurants…</p>
+  } @else {
+    @for (restaurant of filteredRestaurants(); track restaurant.id) {
+      <a class="restaurant-card" [routerLink]="['/restaurant', restaurant.id]">
+        <div class="card-image" [style.background-image]="'url(' + restaurant.imageUrl + ')'"></div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>{{ restaurant.name }}</h3>
+            <span class="price-tag">{{ priceLabel(restaurant.priceRange) }}</span>
+          </div>
+          <p class="cuisine-line">{{ restaurant.cuisine.join(' · ') }}</p>
+          <div class="card-meta">
+            <app-star-rating [rating]="restaurant.rating" />
+            <span class="delivery-time">{{ restaurant.deliveryTimeMinutes }} min</span>
+          </div>
+        </div>
+      </a>
+    } @empty {
+      <p class="no-results">No restaurants match your filters. Try adjusting them.</p>
+    }
+  }
+</section>

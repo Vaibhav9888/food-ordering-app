@@ -1,0 +1,83 @@
+.admin-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 61px);
+}
+
+.admin-sidebar {
+  background: #1f2937;
+  color: #fff;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-brand {
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 28px;
+}
+
+.admin-brand span {
+  color: #f87171;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.admin-nav a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.admin-nav a:hover {
+  background: #374151;
+  color: #fff;
+}
+
+.admin-nav a.active {
+  background: #d3222a;
+  color: #fff;
+}
+
+.back-link {
+  margin-top: 16px;
+  color: #9ca3af !important;
+  font-size: 0.8rem !important;
+}
+
+.admin-user {
+  border-top: 1px solid #374151;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.logout-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #4b5563;
+  background: transparent;
+  color: #d1d5db;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.logout-btn:hover {
+  background: #374151;
+}
+
+.admin-content {
+  padding: 28px 32px;
+  background: #f9fafb;
+}

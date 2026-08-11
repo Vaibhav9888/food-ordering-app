@@ -1,0 +1,6 @@
+<span class="star-rating">
+  @for (star of stars(); track $index) {
+    <span class="star" [class.full]="star === 'full'">★</span>
+  }
+  <span class="rating-value">{{ displayRating() }}</span>
+</span>

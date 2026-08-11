@@ -1,0 +1,137 @@
+<div class="admin-coupons-page">
+  <div class="page-header">
+    <h1>Coupons</h1>
+    <button type="button" class="new-coupon-btn" (click)="openCreateForm()">+ New coupon</button>
+  </div>
+
+  @if (loading()) {
+    <p class="empty-text">Loading coupons…</p>
+  } @else if (coupons().length === 0) {
+    <p class="empty-text">No coupons yet.</p>
+  } @else {
+    <div class="coupons-table">
+      <div class="coupons-table-header">
+        <span>Code</span>
+        <span>Discount</span>
+        <span>Min order</span>
+        <span>Expiry</span>
+        <span>Usage</span>
+        <span>Status</span>
+        <span>Actions</span>
+      </div>
+      @for (c of coupons(); track c.code) {
+        <div class="coupons-table-row">
+          <span class="coupon-code">{{ c.code }}</span>
+          <span>{{ c.discountType === 'percentage' ? c.discountValue + '%' : '$' + (c.discountValue | number: '1.2-2') }}</span>
+          <span>${{ c.minOrderAmount | number: '1.2-2' }}</span>
+          <span [class.expired-text]="isExpired(c)">{{ c.expiryDate | date: 'mediumDate' }}</span>
+          <span>{{ c.usageCount }} / {{ c.usageLimit }}</span>
+          <span>
+            @if (isExpired(c)) {
+              <span class="badge badge-expired">Expired</span>
+            } @else if (c.active) {
+              <span class="badge badge-active">Active</span>
+            } @else {
+              <span class="badge badge-inactive">Inactive</span>
+            }
+          </span>
+          <span class="actions-cell">
+            <button type="button" class="action-link" (click)="openEditForm(c)">Edit</button>
+            <button type="button" class="action-link" (click)="toggleActive(c.code)">{{ c.active ? 'Deactivate' : 'Activate' }}</button>
+            <button type="button" class="action-link danger" (click)="remove(c.code)">Delete</button>
+          </span>
+        </div>
+      }
+    </div>
+  }
+
+  @if (showForm()) {
+    <div class="modal-backdrop" (click)="closeForm()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <h2>{{ editingCode() ? 'Edit coupon' : 'New coupon' }}</h2>
+
+        <label class="field-label" for="code">Code</label>
+        <input
+          id="code"
+          class="form-input"
+          type="text"
+          [disabled]="!!editingCode()"
+          [ngModel]="form().code"
+          (ngModelChange)="updateField('code', $event.toUpperCase())"
+        />
+
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="discountType">Discount type</label>
+            <select id="discountType" class="form-input" [ngModel]="form().discountType" (ngModelChange)="updateField('discountType', $event)">
+              @for (t of discountTypes; track t) {
+                <option [value]="t">{{ t === 'percentage' ? 'Percentage (%)' : 'Fixed ($)' }}</option>
+              }
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="discountValue">Value</label>
+            <input
+              id="discountValue"
+              class="form-input"
+              type="number"
+              min="0"
+              [ngModel]="form().discountValue"
+              (ngModelChange)="updateField('discountValue', +$event)"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="minOrder">Min order amount ($)</label>
+            <input
+              id="minOrder"
+              class="form-input"
+              type="number"
+              min="0"
+              [ngModel]="form().minOrderAmount"
+              (ngModelChange)="updateField('minOrderAmount', +$event)"
+            />
+          </div>
+          <div>
+            <label class="field-label" for="usageLimit">Usage limit</label>
+            <input
+              id="usageLimit"
+              class="form-input"
+              type="number"
+              min="1"
+              [ngModel]="form().usageLimit"
+              (ngModelChange)="updateField('usageLimit', +$event)"
+            />
+          </div>
+        </div>
+
+        <label class="field-label" for="expiry">Expiry date</label>
+        <input
+          id="expiry"
+          class="form-input"
+          type="date"
+          [ngModel]="form().expiryDate"
+          (ngModelChange)="updateField('expiryDate', $event)"
+        />
+
+        <label class="checkbox-row">
+          <input type="checkbox" [ngModel]="form().active" (ngModelChange)="updateField('active', $event)" />
+          Active
+        </label>
+
+        @if (formError()) {
+          <p class="error-text">{{ formError() }}</p>
+        }
+
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" (click)="closeForm()">Cancel</button>
+          <button type="button" class="save-btn" [disabled]="saving()" (click)="save()">
+            {{ saving() ? 'Saving…' : 'Save coupon' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

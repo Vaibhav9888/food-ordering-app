@@ -1,0 +1,21 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star {
+  color: #d1d5db;
+  font-size: 0.95rem;
+}
+
+.star.full {
+  color: #f5a623;
+}
+
+.rating-value {
+  margin-left: 4px;
+  font-size: 0.85rem;
+  color: #4b5563;
+  font-weight: 600;
+}

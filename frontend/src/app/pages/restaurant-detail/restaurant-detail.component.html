@@ -1,0 +1,58 @@
+@if (restaurant(); as r) {
+  <div class="hero-banner" [style.background-image]="'url(' + r.imageUrl + ')'">
+    <div class="hero-overlay">
+      <h1>{{ r.name }}</h1>
+      <p class="cuisine-line">{{ r.cuisine.join(' · ') }}</p>
+      <div class="hero-meta">
+        <app-star-rating [rating]="r.rating" />
+        <span>·</span>
+        <span>{{ r.deliveryTimeMinutes }} min delivery</span>
+        <span>·</span>
+        <span>{{ r.address }}</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="description">{{ r.description }}</p>
+
+  <div class="menu">
+    @for (category of categories(); track category) {
+      <section class="menu-category">
+        <h2>{{ category }}</h2>
+        <div class="menu-items">
+          @for (item of itemsForCategory(category); track item.id) {
+            <div class="menu-item">
+              <img [src]="item.imageUrl" alt="{{ item.name }}" class="item-image" />
+              <div class="item-info">
+                <div class="item-title-row">
+                  <h3>{{ item.name }}</h3>
+                  @if (item.isVeg) {
+                    <span class="veg-badge" title="Vegetarian">🟢</span>
+                  }
+                </div>
+                <p class="item-description">{{ item.description }}</p>
+                <div class="item-footer">
+                  <span class="item-price">${{ item.price | number: '1.2-2' }}</span>
+                  @if (quantityOf(item.id) > 0) {
+                    <div class="qty-stepper">
+                      <button type="button" class="qty-btn" (click)="decrement(item)" aria-label="Decrease quantity">−</button>
+                      <span class="qty">{{ quantityOf(item.id) }}</span>
+                      <button type="button" class="qty-btn" (click)="increment(item)" aria-label="Increase quantity">+</button>
+                    </div>
+                  } @else {
+                    <button class="add-btn" type="button" (click)="addToCart(item)">Add to cart</button>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+} @else if (notFound()) {
+  <div class="not-found">
+    <p>We couldn't find that restaurant.</p>
+    <a routerLink="/">Back to browsing</a>
+  </div>
+}

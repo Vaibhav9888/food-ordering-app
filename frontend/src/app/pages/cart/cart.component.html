@@ -1,0 +1,46 @@
+<div class="cart-page">
+  <h1>Your Cart</h1>
+
+  @if (cartService.items().length === 0) {
+    <div class="empty-cart">
+      <p>Your cart is empty.</p>
+      <a routerLink="/">Browse restaurants</a>
+    </div>
+  } @else {
+    <p class="restaurant-label">Order from {{ cartService.items()[0].restaurantName }}</p>
+
+    <div class="cart-items">
+      @for (line of cartService.items(); track line.menuItem.id) {
+        <div class="cart-line">
+          <div class="line-info">
+            <h3>{{ line.menuItem.name }}</h3>
+            <span class="line-price">${{ line.menuItem.price | number: '1.2-2' }} each</span>
+          </div>
+          <div class="line-controls">
+            <button type="button" class="qty-btn" (click)="decrement(line.menuItem.id, line.quantity)">−</button>
+            <span class="qty">{{ line.quantity }}</span>
+            <button type="button" class="qty-btn" (click)="increment(line.menuItem.id, line.quantity)">+</button>
+          </div>
+          <div class="line-total">${{ line.menuItem.price * line.quantity | number: '1.2-2' }}</div>
+          <button type="button" class="remove-btn" (click)="remove(line.menuItem.id)" aria-label="Remove item">✕</button>
+        </div>
+      }
+    </div>
+
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>${{ cartService.subtotal() | number: '1.2-2' }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery fee</span>
+        <span>${{ cartService.deliveryFee() | number: '1.2-2' }}</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>${{ cartService.total() | number: '1.2-2' }}</span>
+      </div>
+      <button type="button" class="checkout-btn" (click)="goToCheckout()">Proceed to checkout</button>
+    </div>
+  }
+</div>
