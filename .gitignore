@@ -10,8 +10,8 @@ dist/
 out-tsc/
 .angular/cache/
 
-# Local Claude Code settings
-.claude/settings.local.json
+# Claude Code settings
+.claude/
 
 # OS files
 .DS_Store
